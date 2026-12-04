@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Karaokê</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="catalogo.js" defer></script>
+  <script src="admin.js" defer></script>
+  <script src="abrirModal.js" defer></script>
+</head>
+
+<body>
+  <a class="atalho" href="#conteudo">Ir para o conteúdo</a>
+  <header class="cabecalho">
+    <div class="limite">
+      <h1>Karaokê de Júlia e Louie</h1>
+    </div>
+  </header>
+  <main id="conteudo" class="limite">
+    <div class="grade">
+      <div>
+        <section class="painel catalogo" aria-labelledby="titulo-catalogo">
+          <div>
+            <div class="linha-titulo">
+              <h2 id="titulo-catalogo">Catálogo</h2>
+              <button id="atualizar-lista" class="secundario" type="button">Atualizar</button>
+            </div>
+            <p class="mensagem" data-estado-catalogo role="status">Carregando catálogo…</p>
+            <ul class="lista-musicas" aria-label="Músicas do catálogo"></ul>
+          </div>
+        </section>
+        <button class="open-dialog" data-value="cadastrarMusica" type="button">
+          Cadastrar Música
+        </button>
+        <button class="open-dialog" data-value="editarMusica" type="button">
+          Editar Música
+        </button>
+        <button class="open-dialog" data-value="adicionarTrecho" type="button">
+          Adicionar Trecho
+        </button>
+        <p id="estado-cadastro" class="mensagem" role="status"></p>
+      </div>
+
+
+      <div class="coluna">
+        <section class="painel" aria-labelledby="titulo-musica">
+          <p class="sobretitulo">Letra em sequência</p>
+          <h2 id="titulo-musica">Selecione uma música</h2>
+          <p id="artista-musica" class="subtitulo">Escolha um item do catálogo para consultar.</p>
+          <p id="estado-detalhe" class="mensagem" role="status" aria-live="polite"></p>
+          <div class="acoes">
+            <button id="tocar" type="button" disabled>Tocar</button>
+            <button id="parar" class="secundario" type="button" disabled>Parar</button>
+            <button id="excluir-musica" class="perigo" type="button" hidden disabled>Excluir música</button>
+          </div>
+          <p class="ajuda">O player exibe as partes da letra em ordem, sem áudio.</p>
+          <div class="letra" aria-live="polite" aria-atomic="true">
+            <p id="parte-atual" class="sobretitulo">Aguardando seleção</p>
+            <p id="letra-atual">A letra aparecerá aqui.</p>
+          </div>
+          <p id="estado-player" class="mensagem" role="status" aria-live="polite"></p>
+        </section>
+
+        <dialog data-value="cadastrarMusica" aria-labelledby="titulo-formulario">
+          <section class="painel" aria-labelledby="titulo-formulario">
+            <div class="linha-titulo">
+              <h2 id="titulo-formulario">Cadastrar música</h2>
+              <button class="close-modal" type="button" aria-label="Fechar cadastro">X</button>
+            </div>
+            <form id="formulario-musica">
+              <label for="nome">Nome da música</label>
+              <input id="nome" name="nome" type="text" maxlength="200" required>
+              <label for="artista">Artista</label>
+              <input id="artista" name="artista" type="text" maxlength="200" required>
+              <div class="acoes">
+                <button id="salvar-musica" type="submit">Cadastrar</button>
+              </div>
+            </form>
+            <p id="estado-formulario" class="mensagem" role="status" aria-live="polite"></p>
+          </section>
+        </dialog>
+
+
+
+        <dialog class="dialog-com-catalogo" data-value="editarMusica" aria-labelledby="titulo-edicao">
+          <section class="painel" aria-labelledby="titulo-edicao">
+            <div class="linha-titulo">
+              <h2 id="titulo-edicao">Editar música</h2>
+              <button class="close-modal" type="button" aria-label="Fechar edição">X</button>
+            </div>
+            <form id="formulario-edicao">
+              <fieldset id="campos-edicao" disabled aria-labelledby="titulo-edicao">
+                <label for="nome-edicao">Nome da música</label>
+                <input id="nome-edicao" name="nome" type="text" maxlength="200" required>
+                <label for="artista-edicao">Artista</label>
+                <input id="artista-edicao" name="artista" type="text" maxlength="200" required>
+                <div class="acoes">
+                  <button type="submit">Salvar alterações</button>
+                </div>
+              </fieldset>
+            </form>
+            <p id="estado-edicao" class="mensagem" role="status"></p>
+          </section>
+          <section class="painel catalogo" aria-labelledby="titulo-catalogo-edicao">
+            <div class="linha-titulo">
+              <h2 id="titulo-catalogo-edicao">Catálogo</h2>
+            </div>
+            <p class="mensagem" data-estado-catalogo role="status">Carregando catálogo…</p>
+            <ul class="lista-musicas" aria-label="Músicas para editar"></ul>
+          </section>
+        </dialog>
+
+        <dialog class="dialog-com-catalogo" data-value="adicionarTrecho" aria-labelledby="titulo-partes">
+          <section class="painel" aria-labelledby="titulo-partes">
+            <div>
+              <div style="display: flex; justify-content: space-between; padding: 0px 10px;">
+                <h2 id="titulo-partes">Adicionar trecho</h2>
+                <button class="close-modal" type="button" aria-label="Fechar adição de trecho">X</button>
+              </div>
+              <form id="formulario-parte">
+                <fieldset id="campos-parte" disabled aria-labelledby="titulo-partes">
+                  <label for="texto-parte">Letra</label>
+                  <textarea id="texto-parte" maxlength="5000" rows="3" required></textarea>
+                  <label for="tag-parte">Etiqueta (por exemplo, refrão)</label>
+                  <input id="tag-parte" type="text" maxlength="100" required>
+                  <label for="tempo-parte">Tempo de exibição em milissegundos</label>
+                  <input id="tempo-parte" type="number" min="1" max="2147483647" step="1" value="1500" required>
+                  <div class="acoes">
+                    <button type="submit">Adicionar trecho</button>
+                  </div>
+                </fieldset>
+              </form>
+              <p id="estado-parte" class="mensagem" role="status" aria-live="polite"></p>
+            </div>
+          </section>
+          <section class="painel catalogo" aria-labelledby="titulo-catalogo-trecho">
+            <div>
+              <div class="linha-titulo">
+                <h2 id="titulo-catalogo-trecho">Catálogo</h2>
+              </div>
+              <p class="mensagem" data-estado-catalogo role="status">Carregando catálogo…</p>
+              <ul class="lista-musicas" aria-label="Músicas para adicionar trecho"></ul>
+            </div>
+          </section>
+        </dialog>
+
+      </div>
+    </div>
+  </main>
+</body>
+
+</html>
