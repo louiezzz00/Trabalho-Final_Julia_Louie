@@ -2,6 +2,7 @@
 const express = require('express');
 const path = require('node:path');
 const { Parte } = require('./karaoke/parte');
+const parteDAO = require('./karaoke/DAO/ParteDAO');
 
 function criarApp(musicaDAO) {
     const app = express();
@@ -75,6 +76,29 @@ function criarApp(musicaDAO) {
         if (!musica) return res.status(404).json({ erro: 'Música não encontrada' });
         res.status(201).json(musica);
     });
+
+    app.put('/api/partes/:id', async (req, res) => {
+    const id = Number(req.params.id);
+    const letra = typeof req.body?.letra === 'string'
+        ? req.body.letra.trim()
+        : '';
+
+    if (!idValido(id) || !letra || letra.length > 5000) {
+        return res.status(400).json({
+            erro: 'Informe um ID válido e uma letra de até 5000 caracteres.'
+        });
+    }
+
+    const parte = await parteDAO.atualizar(id, letra);
+
+    if (!parte) {
+        return res.status(404).json({
+            erro: 'Trecho não encontrado.'
+        });
+    }
+
+    res.json(parte);
+});
 
     app.use('/api', function (req, res) {
         res.status(404).json({ erro: 'Rota não encontrada' });

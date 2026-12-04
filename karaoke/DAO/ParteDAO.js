@@ -64,6 +64,20 @@ class ParteDAO {
         }
         throw new Error('Não foi possível reservar a próxima ordem da música');
     }
+    async atualizar(idParte, novaLetra) {
+    const { data, error } = await supabase
+        .from('partes')
+        .update({ letra: novaLetra })
+        .eq('id', idParte)
+        .select('id, ordem, letra, tempo_espera, tag')
+        .maybeSingle();
+
+    if (error) {
+        throw new Error('Erro ao atualizar letra: ' + error.message);
+    }
+
+    return data ? this.paraParte(data) : null;
+}
 }
 
 // Exporta uma INSTÂNCIA única (Padrão Singleton)
