@@ -25,9 +25,9 @@
           <div>
             <div class="linha-titulo">
               <h2 id="titulo-catalogo">Catálogo</h2>
-              <button id="atualizar-lista" class="secundario" type="button">Atualizar</button>
-            </div>
-            <p class="mensagem" data-estado-catalogo role="status">Carregando catálogo…</p>
+            </div><br>
+            <button id="atualizar-lista" class="secundario" type="button">Atualizar</button><br>
+            <br><p class="mensagem" data-estado-catalogo role="status">Carregando catálogo…</p>
             <ul class="lista-musicas" aria-label="Músicas do catálogo"></ul>
           </div>
         </section>
@@ -46,12 +46,14 @@
 
       <div class="coluna">
         <section class="painel" aria-labelledby="titulo-musica">
-          <p class="sobretitulo">Letra em sequência</p>
-          <h2 id="titulo-musica">Selecione uma música</h2>
+          <div class="linha-titulo">
+          <h2 id="titulo-musica">Selecione uma música</h2><br>
+          <br><p class="sobretitulo">Letra em sequência</p>
+          </div>
           <p id="artista-musica" class="subtitulo">Escolha um item do catálogo para consultar.</p>
           <p id="estado-detalhe" class="mensagem" role="status" aria-live="polite"></p>
           <div class="acoes">
-            <button id="tocar" type="button" disabled>Tocar</button>
+            <button id="tocar" class="secundario" type="button" disabled>Tocar</button>
             <button id="parar" class="secundario" type="button" disabled>Parar</button>
             <button id="excluir-musica" class="perigo" type="button" hidden disabled>Excluir música</button>
           </div>
