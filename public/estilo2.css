@@ -1,11 +1,11 @@
 :root {
   font-family: "Segoe UI", Arial, sans-serif;
-  color: #263247;
-  background: #f1f4fa;
+  color: #9bff6c;
+  background: #021826;
   line-height: 1.6;
 
-  --verde: #5367d9;
-  --borda: #dce2ef;
+  --verde: #9b9b9b;
+  --borda: #01595a;
 }
 
 * {
